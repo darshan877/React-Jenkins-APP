@@ -6,6 +6,7 @@ pipeline {
 
         stage('Checkout SCM') {
             steps {
+                dir('React-Jenkins-App')
                 checkout scm
                 echo "Code checkout successfully"
             }
@@ -13,6 +14,7 @@ pipeline {
 
         stage('Install Tools') {
             steps {
+                dir('React-Jenkins-App')
                 sh "sudo apt update"
                 sh "sudo apt install nodejs npm nginx -y"
                 echo "NodeJS, NPM and Nginx installed successfully"
