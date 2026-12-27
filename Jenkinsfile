@@ -1,40 +1,44 @@
-pipeline{
+
+pipeline {
     agent any
+
     stages {
-        stage('Checkout') {
-            steps{
-                echo "Checking out code.."
-            }
-        } 
-        stage('Build'){
-            steps{
-                echo "Building"
+
+        stage('Checkout SCM') {
+            steps {
+                checkout scm
+                echo "Code checkout successfully"
             }
         }
 
-        stage('Test') {
-            steps{
-                echo "Testing.."
-            }
-        }  
-
-        stage('Deplyoing') {
-            steps{
-                echo "Deplyoing..."
+        stage('Install Tools') {
+            steps {
+                sh "sudo apt update"
+                sh "sudo apt install nodejs npm nginx -y"
+                echo "NodeJS, NPM and Nginx installed successfully"
             }
         }
 
-        stage('Montoring') {
-            steps{
-                echo "Montoing.."
+        stage('Install Dependencies') {
+            steps {
+                sh "npm install"
+                echo "Dependencies installed successfully"
             }
         }
 
+        stage('Build') {
+            steps {
+                sh "npm run build"
+                echo "Build successfully"
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh "sudo cp -r dist/* /var/www/html/"
+                sh "sudo systemctl restart nginx"
+                echo "Deployment successfully"
+            }
+        }
     }
 }
-
-                
-
-             
-
-             
