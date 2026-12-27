@@ -6,7 +6,6 @@ pipeline {
 
         stage('Checkout SCM') {
             steps {
-                dir('React-Jenkins-App')
                 checkout scm
                 echo "Code checkout successfully"
             }
